@@ -129,7 +129,7 @@ After the marketplace entry is available, install **HTML/CSS to Image** in Grok 
 
 ## ClawHub / OpenClaw
 
-The [ClawHub skill](clawhub/html-css-to-image/SKILL.md) supports HTML/CSS rendering, website screenshots, PDF output, and saved-template rendering through the hosted MCP server. Users connect to `https://mcp.hcti.io` using browser-based OAuth; no API keys are required. Rendering requires an HCTI account and available credits.
+The general [ClawHub skill](clawhub/html-css-to-image/SKILL.md) supports HTML/CSS rendering, website screenshots, PDF output, saved-template rendering, HTML-to-video animations, animated GIFs, and scrolling website recordings through the hosted MCP server. Users connect to `https://mcp.hcti.io` using browser-based OAuth; no API keys are required. Rendering and recording require an HCTI account and available credits.
 
 The separate [Open Graph skill](clawhub/hcti-open-graph-images/SKILL.md) creates persistent dynamic social-preview configurations and integrates their image URLs into website metadata. It includes the webpage integration reference and uses the same OAuth connection.
 
@@ -145,7 +145,7 @@ clawhub skill publish ./clawhub/html-css-to-image \
   --slug html-css-to-image \
   --name "HTML/CSS to Image" \
   --categories integrations,creative \
-  --topics "screenshots,html,css,pdf,images" \
+  --topics "images,screenshots,pdf,recordings,html-to-video" \
   --dry-run
 ```
 
