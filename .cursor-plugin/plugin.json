@@ -2,7 +2,7 @@
   "name": "html-css-to-image",
   "displayName": "HTML/CSS to Image API",
   "version": "0.3.0",
-  "description": "Create images, PDFs, and HTML-to-video animations; record scrolling websites; and render reusable templates with HTML/CSS to Image.",
+  "description": "Create images, PDFs, webpage screenshots, reusable-template renders, HTML/CSS marketing videos, animated GIFs, and scrolling website recordings without managing a browser.",
   "author": {
     "name": "HTML/CSS to Image",
     "email": "support@htmlcsstoimage.com"
@@ -11,16 +11,24 @@
   "repository": "https://github.com/htmlcsstoimage/agent-plugins",
   "license": "MIT",
   "keywords": [
+    "hcti",
+    "html-css-to-image",
     "image-generation",
     "screenshots",
     "html",
     "css",
     "pdf",
     "mcp",
+    "image-templates",
+    "open-graph",
+    "social-images",
     "recordings",
+    "website-recordings",
     "html-to-video",
     "video-generation",
-    "visual-qa"
+    "animated-gif",
+    "visual-qa",
+    "visual-testing"
   ],
   "logo": "assets/logo.png",
   "skills": "skills",
