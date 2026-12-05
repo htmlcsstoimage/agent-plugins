@@ -2,6 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "html-css-to-image",
   "displayName": "HTML/CSS to Image API",
+  "icon": ".claude-plugin/icon.png",
   "version": "0.3.0",
   "description": "Create images, PDFs, and HTML-to-video animations; record scrolling websites; and render reusable templates with HTML/CSS to Image.",
   "author": {

@@ -35,12 +35,13 @@ jobs:
           set -euo pipefail
 
           publish_dir="${RUNNER_TEMP}/claude-plugin"
-          mkdir -p "${publish_dir}/.claude-plugin" "${publish_dir}/assets"
+          mkdir -p "${publish_dir}/.claude-plugin"
 
           cp .claude-plugin/plugin.json "${publish_dir}/.claude-plugin/plugin.json"
+          cp .claude-plugin/README.md "${publish_dir}/README.md"
           cp .mcp.json "${publish_dir}/.mcp.json"
           git archive --format=tar HEAD -- skills | tar -xf - -C "${publish_dir}"
-          cp assets/logo.png "${publish_dir}/assets/logo.png"
+          cp assets/logo.png "${publish_dir}/.claude-plugin/icon.png"
           cp LICENSE "${publish_dir}/LICENSE"
 
           while IFS= read -r -d '' file; do
