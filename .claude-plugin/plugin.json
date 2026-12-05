@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "html-css-to-image",
+  "displayName": "HTML/CSS to Image API",
+  "version": "0.3.0",
+  "description": "Create images, PDFs, and HTML-to-video animations; record scrolling websites; and render reusable templates with HTML/CSS to Image.",
+  "author": {
+    "name": "HTML/CSS to Image",
+    "email": "support@htmlcsstoimage.com",
+    "url": "https://htmlcsstoimage.com"
+  },
+  "homepage": "https://htmlcsstoimage.com/",
+  "documentationUrl": "https://docs.htmlcsstoimage.com/integrations/mcp/",
+  "supportUrl": "https://htmlcsstoimage.com/contact",
+  "privacyPolicyUrl": "https://htmlcsstoimage.com/privacy",
+  "termsOfServiceUrl": "https://htmlcsstoimage.com/terms",
+  "repository": "https://github.com/htmlcsstoimage/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "hcti",
+    "html-css-to-image",
+    "image-generation",
+    "screenshots",
+    "pdf",
+    "mcp",
+    "recordings",
+    "html-to-video",
+    "video-generation",
+    "visual-qa"
+  ]
+}
