@@ -1,0 +1,95 @@
+name: Publish Claude Plugin Branch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".claude-plugin/**"
+      - ".mcp.json"
+      - "skills/**"
+      - "assets/logo.png"
+      - "LICENSE"
+      - ".github/workflows/publish-claude-branch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-claude-plugin-branch
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.repository == 'htmlcsstoimage/agent-plugins'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Publish minimal Claude plugin tree
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          publish_dir="${RUNNER_TEMP}/claude-plugin"
+          mkdir -p "${publish_dir}/.claude-plugin" "${publish_dir}/assets"
+
+          cp .claude-plugin/plugin.json "${publish_dir}/.claude-plugin/plugin.json"
+          cp .mcp.json "${publish_dir}/.mcp.json"
+          git archive --format=tar HEAD -- skills | tar -xf - -C "${publish_dir}"
+          cp assets/logo.png "${publish_dir}/assets/logo.png"
+          cp LICENSE "${publish_dir}/LICENSE"
+
+          while IFS= read -r -d '' file; do
+            relative_path="${file#${publish_dir}/}"
+            case "${relative_path}" in
+              LICENSE|*.md|*.txt|*.json|*.yaml|*.yml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico)
+                ;;
+              *)
+                echo "Unsupported Claude Directory file type: ${relative_path}"
+                exit 1
+                ;;
+            esac
+
+            case "${relative_path}" in
+              LICENSE|*.md|*.txt|*.json|*.yaml|*.yml)
+                if head -c 2 "${file}" | grep -q '^#!'; then
+                  echo "Script-like text files are not allowed: ${relative_path}"
+                  exit 1
+                fi
+                ;;
+            esac
+          done < <(find "${publish_dir}" -type f -print0)
+
+          python3 -m json.tool "${publish_dir}/.claude-plugin/plugin.json" >/dev/null
+          python3 -m json.tool "${publish_dir}/.mcp.json" >/dev/null
+
+          if find "${publish_dir}" -type l -print -quit | grep -q .; then
+            echo "The Claude plugin tree must not contain symbolic links."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git show-ref --verify --quiet refs/remotes/origin/claude; then
+            git switch --create claude --track origin/claude
+          else
+            git switch --orphan claude
+          fi
+
+          git rm -rf --ignore-unmatch .
+          git clean -fdx
+          cp -R "${publish_dir}/." .
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "The Claude plugin branch is already current."
+            exit 0
+          fi
+
+          git commit -m "Publish Claude plugin from ${GITHUB_SHA::12}"
+          git push origin HEAD:claude
